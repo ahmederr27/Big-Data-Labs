@@ -45,3 +45,5 @@ Arrêter le producteur continu avec Ctrl+C et relever le contenu initial de la l
 Consulter le TTL après chaque mesure. À partir de la dernière réception par le consommateur, attendre au moins 300 secondes sans produire de nouvelle mesure. Les commandes `TTL` et `EXISTS` doivent alors renvoyer respectivement `-2` et `0`. Le tableau de bord doit afficher « Hors ligne ». Les alertes récentes restent visibles après l’expiration du Hash.
 
 Pour terminer, arrêter les trois consoles Python avec Ctrl+C, puis lancer `.\stop.cmd`. Les volumes conservent les données des services entre les démarrages.
+
+Kafka monte son volume nommé dans `/var/lib/kafka/data`, le répertoire préparé pour l'utilisateur du conteneur. En cas de volume existant non accessible, faire contrôler ses permissions avant de le réutiliser.

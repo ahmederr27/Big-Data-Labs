@@ -26,3 +26,18 @@ From `kafka-redis/`, install the pinned dependencies with `python -m pip install
 The repository preparation keeps coursework binaries, class reports and original datasets outside the Git snapshot. Each lab documents its input requirements and which parts were verified.
 
 GitHub topics proposed `big-data`, `data-engineering`, `apache-kafka`, `redis`, `hbase`, `hadoop`, `apache-hive`, `mongodb`, `neo4j`.
+
+### Verify the telemetry demonstration
+
+Run these commands from `kafka-redis/` after startup. The first command emits JSON locally. The next two check the Kafka topic and Redis state with Compose. The dashboard API returns an empty sensor measurement until a message reaches Redis.
+
+```powershell
+python producer.py --stdout-only --count 1 --temperature 32.5
+docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:19092 --describe --topic iot-sensor-data
+docker compose exec -T redis redis-cli HGETALL sensor:current:capteur_salon
+Invoke-RestMethod http://127.0.0.1:5000/api/sensor
+```
+
+Each storage lab documents its client and input requirements. The Hive, Hadoop, HBase, MongoDB and Neo4j exercises each require a suitable local service or client to run.
+
+The streaming check was run with a fresh Compose project: Kafka accepted the simulated event, Redis stored the measurement and alert, and the Flask sensor API returned the reading. The temporary test containers and volumes were removed.
