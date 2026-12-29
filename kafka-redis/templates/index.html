@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suivi du capteur IoT</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell brand"><span class="brand-mark" aria-hidden="true">◉</span> Suivi du capteur IoT</div>
+  </header>
+  <main class="shell">
+    <section class="summary" aria-labelledby="sensor">
+      <div>
+        <h1 id="sensor">capteur_salon</h1>
+        <p id="updated">Dernière mesure indisponible</p>
+      </div>
+      <span id="status" class="status" role="status">Connexion…</span>
+    </section>
+    <div class="metrics">
+      <section class="metric temperature">
+        <h2>Température</h2>
+        <p><span id="temperature">—</span> <small>°C</small></p>
+      </section>
+      <section class="metric">
+        <h2>Humidité</h2>
+        <p><span id="humidity">—</span> <small>%</small></p>
+      </section>
+      <section class="metric">
+        <h2>Batterie</h2>
+        <p><span id="battery">—</span> <small>%</small></p>
+      </section>
+    </div>
+    <section class="alerts" aria-labelledby="alert-title">
+      <div class="alerts-header">
+        <h2 id="alert-title" data-threshold="{{ threshold }}">Alertes de température</h2>
+        <span>Seuil &gt; {{ threshold }} °C</span>
+      </div>
+      <p id="alert-message">Chargement des alertes…</p>
+      <ul id="alert-list" aria-label="Dernières alertes" hidden></ul>
+    </section>
+    <footer>Actualisation automatique toutes les 2 secondes</footer>
+  </main>
+</body>
+</html>

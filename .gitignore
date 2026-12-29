@@ -1,0 +1,13 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+target/
+*.jar
+*.csv
+*.log
+*.docx
+*.pdf
+*.zip
+*.xlsx
